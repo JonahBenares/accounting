@@ -3036,22 +3036,23 @@ public function display_upload_purchase_adjust(){
                                     return;
                                 }
                             }
-
-                            // Check transaction
-                            if ($this->db->trans_status() === FALSE) {
-                                $this->db->trans_rollback();
-                                echo 'error';
-                                return;
-                            } else {
-                                // Commit everything
-                                $this->db->trans_commit();
-                            }
-
-                            $x++;
                     } 
                 }
             }
         }
+
+        // Check transaction
+        if ($this->db->trans_status() === FALSE) {
+            $this->db->trans_rollback();
+            echo 'error';
+            return;
+        } else {
+            // Commit everything
+            $this->db->trans_commit();
+        }
+
+        $x++;
+
         if(empty($error)){
             echo $adjust_identifier;
         }else{
