@@ -6994,6 +6994,7 @@ public function print_BS_new(){
                 'reference_number'=>$d->reference_number
             );
         }
+        $data['memory'] = ini_get('memory_limit');
         $this->load->view('template/header');
         $this->load->view('template/navbar');
         $this->load->view('sales/upload_sales_adjustment',$data);
@@ -7002,9 +7003,9 @@ public function print_BS_new(){
 
     public function upload_sales_adjust(){
         //require_once(APPPATH.'../assets/js/phpexcel/Classes/PHPExcel/IOFactory.php');
-        $objPHPExcel = new PHPExcel();
         $count = $this->input->post('count');
         $adjust_identifier = $this->input->post('adjust_identifier');
+        $this->db->trans_begin();
         for($x=0;$x<$count;$x++){
             $fileupload = $this->input->post('fileupload['.$x.']');
             $dest= realpath(APPPATH . '../uploads/excel/');
@@ -7017,6 +7018,7 @@ public function print_BS_new(){
                     $error_ext++;
                 } else {
                     $filename1='wesm_sales_adjust'.$x.".".$ext1;
+
                     if(move_uploaded_file($_FILES["fileupload"]['tmp_name'][$x], $dest.'/'.$filename1)){
                         //for($a=0;$a<$count;$a++){
                             $inputFileName =realpath(APPPATH.'../uploads/excel/wesm_sales_adjust'.$x.'.xlsx');
@@ -7059,9 +7061,7 @@ public function print_BS_new(){
                             $insert_data = array();
                             $batch_number = 100;
                             $y=1;
-                            $this->db->trans_begin();
                             for($z=4;$z<$highestRow;$z++){
-                                
                                 $itemno = trim($objPHPExcel->getActiveSheet()->getCell('A'.$z)->getFormattedValue());
                                 $shortname = str_replace(array(' '), '',$objPHPExcel->getActiveSheet()->getCell('B'.$z)->getFormattedValue());
                                 if($shortname!="" || !empty($shortname)){
@@ -7145,20 +7145,19 @@ public function print_BS_new(){
                                     return;
                                 }
                             }
-
-                            // Check transaction
-                            if ($this->db->trans_status() === FALSE) {
-                                $this->db->trans_rollback();
-                                echo 'error';
-                                return;
-                            } else {
-                                // Commit everything
-                                $this->db->trans_commit();
-                            }
                         } 
                     }
                 }
             }
+            // Check transaction
+                    if ($this->db->trans_status() === FALSE) {
+                        $this->db->trans_rollback();
+                        echo 'error';
+                        return;
+                    } else {
+                        // Commit everything
+                        $this->db->trans_commit();
+                     }
         echo $adjust_identifier;
     }
 
