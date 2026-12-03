@@ -157,14 +157,28 @@
                                             <th class="table_td p-2" style="font-size: 12px;" width="10%">BIlling ID</th> 
                                             <th class="table_td p-2" style="font-size: 12px;" width="10%">Transaction Reference Number</th> 
                                             <th class="table_td p-2" style="font-size: 12px;" width="30%">Company Name</th>
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">Vatable Purchases</th> 
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">Zero-rated Purchases</th>    
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">Zero-rated Ecozones Purchases</th>    
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">VAT on Purchases</th>    
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">EWT Purchases</th>    
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">Total</th> 
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">OR Number</th> 
-                                            <th class="table_td p-2" style="font-size: 12px;" width="5%">Total Amount</th> 
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">Vatable Purchases
+                                                <br><b><?php echo number_format($total_vatable_purchases, 2); ?></b>
+                                            </th> 
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">Zero-rated Purchases
+                                                <br><b><?php echo number_format($total_zero_rated_purchases, 2); ?></b>
+                                            </th>    
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">Zero-rated Ecozones Purchases
+                                                <br><b><?php echo number_format($total_zero_rated_ecozones, 2); ?></b>
+                                            </th>    
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">VAT on Purchases
+                                                <br><b><?php echo number_format($total_vat_on_purchases, 2); ?></b>
+                                            </th>    
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">EWT Purchases
+                                                <br><b><?php echo number_format($total_ewt_purchases, 2); ?>
+                                            </th>    
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">Total
+                                                <br><b><?php echo number_format($total_sum, 2); ?>
+                                            </th> 
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">OR Number</th> 
+                                            <th class="table_td text-center" style="font-size: 12px;" width="5%">Total Amount
+                                                <br><b><?php echo number_format($total_total_amount, 2); ?>
+                                            </th> 
                                             <th class="table_td p-2" style="font-size: 12px;" width="5%">Original Copy</th>
                                             <th class="table_td p-2" style="font-size: 12px;" width="5%">Scanned Copy</th>
                                         </tr>

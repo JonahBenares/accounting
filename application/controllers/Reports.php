@@ -4360,6 +4360,11 @@ class Reports extends CI_Controller {
         $query=substr($sql,0,-4);
         $qu = "saved='1' AND adjustment !='1' AND deleted = '0' AND ".$query;
         $total_sum[]=0;
+        $total_vatable_sales[]=0;
+        $total_zero_rated[]=0;
+        $total_vat_on_sales[]=0;
+        $total_ewt_sales[]=0;
+        $total_ewt_amount[]=0;
 
         //echo $query;
         if(!empty($query)){
@@ -4374,6 +4379,12 @@ class Reports extends CI_Controller {
             }
             $total=($pth->vatables_purchases+$pth->vat_on_purchases)-$pth->ewt;
             $total_sum[]=$total;
+            $total_vatable_purchases[]=$pth->vatables_purchases;
+            $total_zero_rated_purchases[]=$pth->zero_rated_purchases;
+            $total_zero_rated_ecozones[]=$pth->zero_rated_ecozones;
+            $total_vat_on_purchases[]=$pth->vat_on_purchases;
+            $total_ewt_purchases[]=$pth->ewt;
+            $total_total_amount[]=$pth->total_amount;
 
             $data['purchaseall'][]=array(
                 'participant_name'=>$comp_name,
@@ -4395,6 +4406,13 @@ class Reports extends CI_Controller {
             }
         }
         $data['total_sum']=array_sum($total_sum);
+        $data['total_vatable_purchases']=array_sum($total_vatable_purchases);
+        $data['total_zero_rated_purchases']=array_sum($total_zero_rated_purchases);
+        $data['total_zero_rated_ecozones']=array_sum($total_zero_rated_ecozones);
+        $data['total_vat_on_purchases']=array_sum($total_vat_on_purchases);
+        $data['total_ewt_purchases']=array_sum($total_ewt_purchases);
+        $data['total_total_amount']=array_sum($total_total_amount);
+
         $this->load->view('reports/purchases_all',$data);
         $this->load->view('template/footer');
     }
