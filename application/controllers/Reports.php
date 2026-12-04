@@ -4360,11 +4360,12 @@ class Reports extends CI_Controller {
         $query=substr($sql,0,-4);
         $qu = "saved='1' AND adjustment !='1' AND deleted = '0' AND ".$query;
         $total_sum[]=0;
-        $total_vatable_sales[]=0;
-        $total_zero_rated[]=0;
-        $total_vat_on_sales[]=0;
-        $total_ewt_sales[]=0;
-        $total_ewt_amount[]=0;
+        $total_vatable_purchases[]=0;
+        $total_zero_rated_purchases[]=0;
+        $total_zero_rated_ecozones[]=0;
+        $total_vat_on_purchases[]=0;
+        $total_ewt_purchases[]=0;
+        $total_total_amount[]=0;
 
         //echo $query;
         if(!empty($query)){
